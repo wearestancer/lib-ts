@@ -1,6 +1,7 @@
 {
   "name": "@stancer/stancer",
-  "version": "1.0.0",
+  "description": "Stancer node TypeScript SDK",
+  "version": "1.0.1",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -33,6 +34,11 @@
     "typescript-eslint": "catalog:eslint",
     "vitest": "catalog:vitest"
   },
+  "keywords": [
+    "node",
+    "TypeScript",
+    "Stancer"
+  ],
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
