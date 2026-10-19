@@ -16,7 +16,7 @@ const dateMandate = Temporal.PlainDate.from(date_mandate);
 const iban = ibanDataProvider(true) as string;
 const last4 = iban.slice(iban.length - 4);
 const mandate = randomString(1, 35);
-const name = randomString(1, 64);
+const name = randomString(3, 64);
 
 export const endpointResource = {
   bic,
