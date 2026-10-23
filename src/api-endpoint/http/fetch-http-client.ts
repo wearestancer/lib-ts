@@ -20,7 +20,14 @@ export const httpClient: Http.Client = {
 
       return {
         status: response.status,
-        json: async <T>() => (await response.json()) as T,
+
+        json: async <T>() => {
+          if (!response.body) {
+            // If no body, json is an empty object. useful in 204 case.
+            return {} as T;
+          }
+          return (await response.json()) as T;
+        }, //,
       };
     } catch (e) {
       throw new StancerApiUnknownError(0, e instanceof Error ? e.message : 'Network error');

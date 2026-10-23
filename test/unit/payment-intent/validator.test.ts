@@ -8,7 +8,15 @@ import { PaymentIntentValidator } from '#payment-intent/validator.js';
 import { Currency, CurrencyEnum } from '#payment/enum/currency.js';
 import { PaymentAmount, PaymentModel, paymentAmount } from '#payment/model.js';
 import { IdSepa } from '#sepa/model.js';
-import { checkType, goldilocks, goldilocksId, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
+import {
+  checkType,
+  goldilocks,
+  goldilocksId,
+  randomDay,
+  randomMonth,
+  randomNumber,
+  randomString,
+} from '#test/test-helper.js';
 
 import { IdAddress } from '../../../src/address/model';
 import { IdCard } from '../../../src/card/model';
@@ -57,12 +65,12 @@ describe('Goldilocks & type', () => {
   });
 
   it('DateSettlement', () => {
-    const falseDateSettlement = new Temporal.PlainDate(9999, randomMonth(), randomNumber(1, 28));
+    const falseDateSettlement = new Temporal.PlainDate(9999, randomMonth(), randomDay());
 
     const DateSettlement = new Temporal.PlainDate(
       randomNumber(1971, Temporal.PlainDate.from(Temporal.Now.plainDateISO()).year),
       randomMonth(),
-      randomNumber(1, 30),
+      randomDay(),
     );
     expect(() => paymentIntent.setDateSettlement(falseDateSettlement)).toThrow();
     paymentIntent.setDateSettlement(DateSettlement);
