@@ -101,7 +101,7 @@ describe('repository', () => {
 
     it('should return error on StancerRouteInacessibleError', async () => {
       const model = await repository.create({ ...creationResource, id: stancerRouteInaccessibleId as IdAddress });
-      expect(async () => await repository.send(model)).rejects.toThrow(StancerRouteInaccessibleError);
+      await expect(async () => await repository.send(model)).rejects.toThrow(StancerRouteInaccessibleError);
     });
 
     it('should return unmodified model when no new Data', async () => {

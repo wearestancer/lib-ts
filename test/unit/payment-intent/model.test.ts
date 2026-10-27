@@ -78,6 +78,14 @@ describe('Setter & Getter', () => {
     );
   });
 
+  it('metadata', () => {
+    SetterGetter(
+      (value: string) => paymentIntent.setMetadata(value),
+      () => paymentIntent.metadata,
+      randomString(24),
+    );
+  });
+
   it.each(MethodEnum.map((n) => [[n]]))('methodsAllowed %s', (method) => {
     paymentIntent._data.methodsAllowed = null;
     SetterGetter(

@@ -121,7 +121,7 @@ describe('sepa api endpoint', () => {
     it('send with required data', async () => {
       const endpoint = new SepaApiEndpoint();
 
-      expect(endpoint.send(undefined, { iban, name })).resolves.toStrictEqual(endpointResourceDeserialized);
+      expect(await endpoint.send(undefined, { iban, name })).toStrictEqual(endpointResourceDeserialized);
     });
 
     it('does not post with missing iban', async () => {
