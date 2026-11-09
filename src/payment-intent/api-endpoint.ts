@@ -4,6 +4,7 @@ import { RFC9557Handler } from '#core/common/handler/date-handler.js';
 import { enumHandler } from '#core/common/handler/enum-handler.js';
 import { defaultHandler } from '#core/common/handler/handler.js';
 import { IdHandler } from '#core/common/handler/id-handler.js';
+import { metadataHandler } from '#core/common/handler/metadata-handler.js';
 import { PaymentApiEndpoint, methodsAllowedHandler } from '#payment/api-endpoint.js';
 import { CurrencyEnum } from '#payment/enum/currency.js';
 import { type IdPayment, type PaymentAmount, PaymentModel } from '#payment/model.js';
@@ -40,7 +41,7 @@ export class PaymentIntentApiEndpoint extends ApiEndpoint<PaymentIntentData> {
     dateBank: RFC9557Handler({ postable: false, patchable: false }),
     dateSettlement: RFC9557Handler({}),
     description: defaultHandler<PaymentIntentData['description']>('string'),
-    metadata: defaultHandler<PaymentIntentData['metadata']>('string'),
+    metadata: metadataHandler(),
     methodsAllowed: methodsAllowedHandler,
     orderId: defaultHandler<PaymentIntentData['orderId']>('string'),
     origin: defaultHandler<PaymentIntentData['origin']>('string', { postable: false, patchable: false }),

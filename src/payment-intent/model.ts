@@ -28,7 +28,7 @@ export interface PaymentIntentData extends ModelData {
   dateSettlement: Temporal.PlainDate;
   description: string;
   payment: IdPayment;
-  metadata: string;
+  metadata: object | string;
   methodsAllowed: Method[];
   orderId: string;
   origin: string;
@@ -118,7 +118,12 @@ export class PaymentIntentModel extends AbstractModel<PaymentIntentData> {
   get description() {
     return this._data.description;
   }
-
+  get metadata() {
+    if (typeof this._data.metadata === 'object' && Object.hasOwn(this._data.metadata, 'SDK')) {
+      return this._data.metadata ? ['custom-metadata'] : null;
+    }
+    return this._data.metadata;
+  }
   get methodsAllowed() {
     return this._data.methodsAllowed;
   }
@@ -232,7 +237,7 @@ export class PaymentIntentModel extends AbstractModel<PaymentIntentData> {
     return this;
   }
 
-  setMetadata(metadata: string) {
+  setMetadata(metadata: object | string) {
     this._data.metadata = metadata;
     return this;
   }

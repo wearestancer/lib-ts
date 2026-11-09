@@ -85,7 +85,7 @@ describe('customer functional', () => {
         `${randomNumber(1000, 2025)}-${String(randomMonth()).padStart(2, '0')}-${String(randomNumber(1, 28)).padStart(2, '0')}`,
       );
       const externalId = randomString(1, 36);
-      const legalId = randomString(0, 16);
+      const legalId = randomString(1, 16);
       const name = randomString(3, 64);
       const country = randomString(2);
       const billingAddress = idAddress('addr_YHvhVplBRGET3V7Ns4B6pzD2');

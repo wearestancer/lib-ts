@@ -4,6 +4,7 @@ import { PaymentIntentApiEndpoint } from '#payment-intent/api-endpoint.js';
 import type { IdPaymentIntent } from '#payment-intent/model.js';
 import { randomString } from '#test/test-helper.js';
 
+import pkg from '../../../package.json' with { type: 'json' };
 import { endpointResource, endpointResourceDeserialized } from './fixtures';
 
 vi.mock('#api/http/http.js', async (importHTTP) => {
@@ -47,7 +48,12 @@ describe('paymentintent api endpoint', () => {
       ) as typeof endpointResource;
       // We extract the API generated Data and the non postable data from our endpoint resources.
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { origin, payment, status, id, created_at, ...postObject } = endpointResource;
+      const { origin, payment, status, id, created_at, ...tmpObject } = endpointResource;
+      const metadata = {
+        'custom-metadata': tmpObject.metadata,
+        SDK: { type: 'TypeScript', version: pkg.version, 'NodeJS-version': process.version },
+      };
+      const postObject = { ...tmpObject, metadata };
       expect(serializedResources).toMatchObject(postObject);
       expect(postObject).toMatchObject(serializedResources);
     });
@@ -58,7 +64,12 @@ describe('paymentintent api endpoint', () => {
       ) as typeof endpointResource;
       // We extract the API generated Data and the non patchable data from our endpoint resources.
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { origin, payment, status, id, created_at, ...patchObject } = endpointResource;
+      const { origin, payment, status, id, created_at, ...tmpObject } = endpointResource;
+      const metadata = {
+        'custom-metadata': tmpObject.metadata,
+        SDK: { type: 'TypeScript', version: pkg.version, 'NodeJS-version': process.version },
+      };
+      const patchObject = { ...tmpObject, metadata };
       expect(serializedResources).toMatchObject(patchObject);
       expect(patchObject).toMatchObject(serializedResources);
     });
