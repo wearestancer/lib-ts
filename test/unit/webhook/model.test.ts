@@ -82,6 +82,10 @@ describe('webhook Class', () => {
   });
   describe('getEvent', async () => {
     const webhook = new WebhookModel({});
+    const time = {
+      now: Temporal.Instant.fromEpochMilliseconds(1792485781 * 1000),
+      delta: new Temporal.Duration(0, 0, 0, 0, 0, 1),
+    };
     webhook.checkRequest = () => null;
     it('create event with valid request', async () => {
       const request = {
@@ -93,7 +97,7 @@ describe('webhook Class', () => {
           };
         },
       } as unknown as Request;
-      const event = await webhook.getEvent(request, '');
+      const event = await webhook.getEvent(request, time);
       expect(event.id).toBe('evt_9Om8qngWyslwRJizGObuXH5y');
       expect(event.modelId).toBe('cust_Rm5yShB2eas3QD93nyRZaiix');
     });
@@ -103,7 +107,7 @@ describe('webhook Class', () => {
           return { type: 'customer.created', data: { id: 'cust_Rm5yShB2eas3QD93nyRZaiix' } };
         },
       } as unknown as Request;
-      expect(() => webhook.getEvent(request, '')).rejects.toThrow();
+      expect(() => webhook.getEvent(request, time)).rejects.toThrow();
     });
     it('no type throw error', async () => {
       const request = {
@@ -111,7 +115,7 @@ describe('webhook Class', () => {
           return { id: 'evt_9Om8qngWyslwRJizGObuXH5y', data: { id: 'cust_Rm5yShB2eas3QD93nyRZaiix' } };
         },
       } as unknown as Request;
-      expect(() => webhook.getEvent(request, '')).rejects.toThrow();
+      expect(() => webhook.getEvent(request, time)).rejects.toThrow();
     });
     it('no "." in type throw error', async () => {
       const request = {
@@ -123,7 +127,7 @@ describe('webhook Class', () => {
           };
         },
       } as unknown as Request;
-      expect(() => webhook.getEvent(request, '')).rejects.toThrow();
+      expect(() => webhook.getEvent(request, time)).rejects.toThrow();
     });
 
     it('no data throw error', async () => {
@@ -132,7 +136,7 @@ describe('webhook Class', () => {
           return { id: 'evt_9Om8qngWyslwRJizGObuXH5y', type: 'customer.created' };
         },
       } as unknown as Request;
-      expect(() => webhook.getEvent(request, '')).rejects.toThrow();
+      expect(() => webhook.getEvent(request, time)).rejects.toThrow();
     });
 
     it('no data id throw error', async () => {
@@ -145,7 +149,7 @@ describe('webhook Class', () => {
           };
         },
       } as unknown as Request;
-      expect(() => webhook.getEvent(request, '')).rejects.toThrow();
+      expect(() => webhook.getEvent(request, time)).rejects.toThrow();
     });
   });
 });

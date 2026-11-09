@@ -66,17 +66,14 @@ export class WebhookModel extends AbstractModel<WebhookData> {
     return timingSafeEqual(Buffer.from(hmac), Buffer.from(generatedHmac));
   }
 
-  checkRequest(
-    request: Request,
+  checkPayload(
+    signature: string,
+    payload: string | ReadableStream<unknown>,
     time: { now: Temporal.Instant; delta: Temporal.Duration } = {
       now: Temporal.Now.instant(),
       delta: new Temporal.Duration(0, 0, 0, 0, 0, 1),
     },
   ) {
-    const signature: string | null = request.headers.get('stancer-signature');
-    if (!signature) {
-      throw new StancerValidationError('Invalid signature');
-    }
     const parsedSignature = this.parseSignature(signature);
     const signatureTime = Temporal.Instant.fromEpochMilliseconds(Number(parsedSignature.timestamp) * 1000);
     const deltaNow = time.now.subtract(time.delta);
@@ -84,10 +81,21 @@ export class WebhookModel extends AbstractModel<WebhookData> {
       throw new StancerValidationError('Expired signature');
     }
 
-    const ok = this.checkHmac(`${parsedSignature.timestamp}.${request.body}`, parsedSignature.expected);
+    const ok = this.checkHmac(`${parsedSignature.timestamp}.${payload}`, parsedSignature.expected);
     if (!ok) {
       throw new StancerValidationError('Invalid signature');
     }
+  }
+
+  checkRequest(request: Request, time?: { now: Temporal.Instant; delta: Temporal.Duration }) {
+    const signature: string | null = request.headers.get('stancer-signature');
+    if (!signature) {
+      throw new StancerValidationError('Invalid signature');
+    }
+    if (!request.body) {
+      throw new StancerValidationError('Invalid signature');
+    }
+    this.checkPayload(signature, request.body, time);
   }
 
   async getEvent(request: Request, time: { now: Temporal.Instant; delta: Temporal.Duration }) {
