@@ -9,7 +9,7 @@ describe('test fetch client', () => {
     // as we only touch headers in this function we will just look for headers in the response
     const resolver = (url: string, req: Http.Request) => req.headers;
 
-    const cleaner = mockFetch(resolver);
+    const cleaner = mockFetch(resolver, 'foo');
     const request: Http.Request = {
       url: randomString(1, 24),
       method: 'DELETE',
@@ -28,7 +28,7 @@ describe('test fetch client', () => {
     const userAgent = randomString(12, 24);
     // as we only touch headers in this function we will just look for headers in the response
     const resolver = (url: string, req: Http.Request) => req.headers;
-    const cleaner = mockFetch(resolver);
+    const cleaner = mockFetch(resolver, 'foo');
     const request: Http.Request = {
       url: randomString(1, 12),
       method: 'DELETE',
@@ -39,6 +39,23 @@ describe('test fetch client', () => {
     expect(response).haveOwnProperty('json');
     const json: typeof request.headers = await response.json();
     expect(json).toEqual({ 'user-agent': `${userAgent}` });
+    cleaner();
+  });
+  it('return {} if no body', async () => {
+    const userAgent = randomString(12, 24);
+    // as we only touch headers in this function we will just look for headers in the response
+    const resolver = (url: string, req: Http.Request) => req.headers;
+    const cleaner = mockFetch(resolver, undefined);
+    const request: Http.Request = {
+      url: randomString(1, 12),
+      method: 'DELETE',
+      headers: { 'user-agent': userAgent },
+    };
+    const response = await httpClient.makeRequest(request);
+    expect(response).haveOwnProperty('status');
+    expect(response).haveOwnProperty('json');
+    const json: typeof request.headers = await response.json();
+    expect(json).toEqual({});
     cleaner();
   });
 });

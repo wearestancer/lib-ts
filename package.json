@@ -50,6 +50,7 @@
     "#api/*": "./src/api-endpoint/*",
     "#address/*": "./src/address/*",
     "#core/*": "./src/core/*",
+    "#event/*": "./src/event/*",
     "#error/*": "./src/core/error/*",
     "#test/*": "./test/*",
     "#card/*": "./src/card/*",
@@ -57,6 +58,7 @@
     "#customer/*": "./src/customer/*",
     "#payment/*": "./src/payment/*",
     "#refund/*": "./src/refund/*",
-    "#payment-intent/*": "./src/payment-intent/*"
+    "#payment-intent/*": "./src/payment-intent/*",
+    "#webhook/*": "./src/webhook/*"
   }
 }

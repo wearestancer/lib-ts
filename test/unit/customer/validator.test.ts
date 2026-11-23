@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { CustomerModel } from '#customer/model.js';
 import { customerValidator } from '#customer/validator.js';
-import { checkType, goldilocks, randomMonth, randomNumber, randomPastDate, randomString } from '#test/test-helper.js';
+import { checkType, goldilocks, randomDay, randomMonth, randomPastDate, randomString } from '#test/test-helper.js';
 
 describe('Goldilocks', () => {
   const customer = new CustomerModel(customerValidator);
@@ -37,7 +37,7 @@ describe('Goldilocks', () => {
   });
 
   it('DateBirth', () => {
-    const falseDateBirth = new Temporal.PlainDate(9999, randomMonth(), randomNumber(1, 30));
+    const falseDateBirth = new Temporal.PlainDate(9999, randomMonth(), randomDay());
     const DateBirth = randomPastDate();
     expect(() => customer.setDateBirth(falseDateBirth)).toThrow();
     customer.setDateBirth(DateBirth);

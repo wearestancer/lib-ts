@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { Configuration } from '#api/configuration.js';
 import { IdSepa } from '#sepa/model.js';
 import { SepaRepository } from '#sepa/repository.js';
-import { randomMonth, randomNumber, randomString } from '#test/test-helper.js';
+import { randomDay, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 import { bicDataProvider, validIbanDataProvider } from '#test/unit/sepa/sepa-helper.js';
 
 import { idCustomer } from '../../src/customer/model';
@@ -40,7 +40,7 @@ describe('sepa functional', () => {
       const mandate = randomString(1, 35);
       const name = randomString(3, 64);
       const dateMandate = Temporal.PlainDate.from(
-        `${String(randomNumber(1971, 2020))}-${String(randomMonth()).padStart(2, '0')}-${String(randomNumber(1, 28)).padStart(2, '0')}`,
+        `${String(randomNumber(1971, 2020))}-${String(randomMonth()).padStart(2, '0')}-${String(randomDay()).padStart(2, '0')}`,
       );
       const iban = validIbanDataProvider(true) as string;
       const bic = bicDataProvider(true) as string;
