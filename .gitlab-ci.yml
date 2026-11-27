@@ -37,6 +37,7 @@ spec:
 
 
 stages:
+  - lint
   - test
   - build
   - deploy
@@ -63,7 +64,7 @@ ESLint:
   extends:
     - .base
 
-  stage: test
+  stage: lint
 
   script:
     - pnpm exec eslint --cache --cache-location 'node_modules/.cache/eslint' "**/*.{js,ts,vue}" || true
@@ -106,7 +107,7 @@ Prettier check:
   extends:
     - .base
 
-  stage: test
+  stage: lint
 
   script:
     - section_start --collapsed prettier "Prettier rewrite files"
@@ -132,21 +133,42 @@ Type check:
   extends:
     - .base
 
-  stage: test
+  stage: lint
 
   script:
     - pnpm exec tsc
     - pnpm exec tsc --noEmit
 
 
-Vitest:
+Vitest TU:
   extends:
     - .base
 
   stage: test
 
   script:
-    - pnpm exec vitest --reporter=verbose --reporter=junit --outputFile.junit=reports/junit.xml
+    - pnpm exec vitest --reporter=verbose --reporter=junit --outputFile.junit=reports/junit.xml --dir="test/unit"
+
+  coverage: "/All\\sfiles.*?\\s+(\\d+.\\d+)/"
+
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: reports/cobertura-coverage.xml
+      junit:
+        - reports/junit.xml
+
+Vitest Functional:
+  extends:
+    - .base
+  stage: test
+
+  rules:
+    - if: $FUNCTIONAL_TEST && $FUNCTIONAL_TEST == true
+
+  script:
+    - pnpm exec vitest --reporter=verbose --reporter=junit --outputFile.junit=reports/junit.xml --dir="test/functional"
 
   coverage: "/All\\sfiles.*?\\s+(\\d+.\\d+)/"
 

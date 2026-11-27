@@ -6,7 +6,7 @@ import { idPaymentIntent } from '#payment-intent/model.js';
 import { Currency } from '#payment/enum/currency.js';
 import { MethodEnum } from '#payment/enum/method.js';
 import { idPayment, paymentAmount } from '#payment/model.js';
-import { randomMonth, randomNumber, randomString } from '#test/test-helper.js';
+import { randomDay, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 
 import { IdAddress } from '../../../src/address/model';
 import { IdCard } from '../../../src/card/model';
@@ -21,7 +21,7 @@ const card = `card_${randomString(24)}`;
 const currency: Currency = 'eur';
 const customer = `cust_${randomString(24)}`;
 const created_at = randomNumber(786460000, 1000000000);
-const date_settlement = `${randomNumber(1971, 2025)}-${randomMonth().toString().padStart(2, '0')}-${randomNumber(1, 28).toString().padStart(2, '0')}`;
+const date_settlement = `${randomNumber(1971, 2025)}-${randomMonth().toString().padStart(2, '0')}-${randomDay().toString().padStart(2, '0')}`;
 const description = randomString(1, 64);
 const metadata = randomString(24);
 const methods_allowed = [MethodEnum[randomNumber(0, MethodEnum.length - 1)]];

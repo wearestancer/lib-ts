@@ -8,7 +8,7 @@ import { idAddress } from '#address/model.ts';
 import { Configuration } from '#api/configuration.js';
 import { IdCustomer } from '#customer/model.js';
 import { CustomerRepository } from '#customer/repository.js';
-import { randomMonth, randomNumber, randomString } from '#test/test-helper.js';
+import { randomDay, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 
 const config = Configuration;
 
@@ -56,7 +56,7 @@ describe('customer functional', () => {
       const repository = new CustomerRepository();
       const mobile = getExampleNumber('FR', mobileExamples)?.formatInternational().replaceAll(' ', '');
       const dateBirth = Temporal.PlainDate.from(
-        `${randomNumber(1000, 2025)}-${String(randomMonth()).padStart(2, '0')}-${String(randomNumber(1, 28)).padStart(2, '0')}`,
+        `${randomNumber(1000, 2025)}-${String(randomMonth()).padStart(2, '0')}-${String(randomDay()).padStart(2, '0')}`,
       );
       const externalId = randomString(1, 36);
       const legalId = randomString(1, 16);
@@ -82,10 +82,10 @@ describe('customer functional', () => {
       const repository = new CustomerRepository();
       const mobile = getExampleNumber('FR', mobileExamples)?.formatInternational().replaceAll(' ', '');
       const dateBirth = Temporal.PlainDate.from(
-        `${randomNumber(1000, 2025)}-${String(randomMonth()).padStart(2, '0')}-${String(randomNumber(1, 28)).padStart(2, '0')}`,
+        `${randomNumber(1000, 2025)}-${String(randomMonth()).padStart(2, '0')}-${String(randomDay()).padStart(2, '0')}`,
       );
       const externalId = randomString(1, 36);
-      const legalId = randomString(0, 16);
+      const legalId = randomString(1, 16);
       const name = randomString(3, 64);
       const country = randomString(2);
       const billingAddress = idAddress('addr_YHvhVplBRGET3V7Ns4B6pzD2');

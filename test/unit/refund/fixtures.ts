@@ -3,15 +3,15 @@ import { Temporal } from 'temporal-polyfill';
 import { Currency } from '#payment/enum/currency-enum.js';
 import { IdPayment, PaymentModel } from '#payment/model.js';
 import { refundAmount } from '#refund/model.js';
-import { randomMonth, randomNumber, randomString } from '#test/test-helper.js';
+import { randomDay, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 
 import { IdPaymentIntent } from '../../../src/payment-intent/model.js';
 
 const id = `refd_${randomString(24)}`;
 const amount = randomNumber(1, 50000);
 const currency: Currency = 'eur';
-const date_bank = `${randomNumber(1971, 2025)}-${randomMonth().toString().padStart(2, '0')}-${randomNumber(1, 28).toString().padStart(2, '0')}`;
-const date_refund = `${randomNumber(1971, 2025)}-${randomMonth().toString().padStart(2, '0')}-${randomNumber(1, 28).toString().padStart(2, '0')}`;
+const date_bank = `${randomNumber(1971, 2025)}-${randomMonth().toString().padStart(2, '0')}-${randomDay().toString().padStart(2, '0')}`;
+const date_refund = `${randomNumber(1971, 2025)}-${randomMonth().toString().padStart(2, '0')}-${randomDay().toString().padStart(2, '0')}`;
 const payment_intent = `pi_${randomString(24)}`;
 const payment = new PaymentModel({}, `paym_${randomString(24)}`);
 const paymentID = payment.id as IdPayment;

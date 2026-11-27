@@ -28,7 +28,8 @@ describe('Goldilocks', () => {
     const cvc = String(randomNumber(0, 999)).padStart(3, '0');
     expect(() => card.setCvc(cvc.padStart(4, '0'))).toThrow();
     expect(() => card.setCvc(String(randomNumber(0, 99)).padStart(2, '0'))).toThrow();
-    expect(() => card.setCvc(randomString(3))).toThrow();
+    //randomString can give three digit so we hardlock at least one letter
+    expect(() => card.setCvc(randomString(2) + 'X')).toThrow();
 
     checkType((value: string) => card.setCvc(value), ['string'], cvc);
   });

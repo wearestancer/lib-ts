@@ -1,6 +1,6 @@
 import { Temporal } from 'temporal-polyfill';
 
-import { randomMonth, randomNumber, randomString } from '#test/test-helper.js';
+import { randomDay, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 
 import { IdCustomer } from '../../../src/customer/model';
 import { bicDataProvider, ibanDataProvider } from './sepa-helper';
@@ -11,12 +11,12 @@ const bic = bicDataProvider(true) as string;
 const created = randomNumber(1786460000, 2000000000);
 const customer = `cust_${randomString(24)}`;
 const deleted = false;
-const date_mandate = `${String(randomNumber(1971, 2020))}-${String(randomMonth()).padStart(2, '0')}-${String(randomNumber(1, 28)).padStart(2, '0')}`;
+const date_mandate = `${String(randomNumber(1971, 2020))}-${String(randomMonth()).padStart(2, '0')}-${String(randomDay()).padStart(2, '0')}`;
 const dateMandate = Temporal.PlainDate.from(date_mandate);
 const iban = ibanDataProvider(true) as string;
 const last4 = iban.slice(iban.length - 4);
 const mandate = randomString(1, 35);
-const name = randomString(1, 64);
+const name = randomString(3, 64);
 
 export const endpointResource = {
   bic,

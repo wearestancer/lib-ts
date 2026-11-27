@@ -53,13 +53,17 @@ export const goldilocksId = (setter: CallableFunction, prefix: string) => {
  * @param resolver
  * @returns cleanup function that must be called after using mockfetch to reinitialise the global stub
  */
-export const mockFetch = (resolver: <T = unknown>(arg0: string, arg1: Http.Request) => T): (() => void) => {
+export const mockFetch = (
+  resolver: <T = unknown>(arg0: string, arg1: Http.Request) => T,
+  body: string | undefined,
+): (() => void) => {
   vi.stubGlobal(
     'fetch',
     vi.fn().mockImplementation((url: string, req: Http.Request) => {
       return Promise.resolve({
         ok: true,
         json: () => Promise.resolve(resolver(url, req)),
+        body,
         status: 200,
         statusText: 'OK',
         clone: function () {
@@ -76,7 +80,7 @@ export const randomCVC = (): string => {
 };
 
 export const randomDate = (): Temporal.PlainDate => {
-  return new Temporal.PlainDate(randomNumber(2000, 2099), randomMonth(), randomNumber(1, 28));
+  return new Temporal.PlainDate(randomNumber(2000, 2099), randomMonth(), randomDay());
 };
 
 export const randomExpYear = (): number => {
@@ -87,6 +91,11 @@ export const randomExpYear = (): number => {
 
 export const randomMonth = (): number => {
   return randomNumber(1, 12);
+};
+
+export const randomDay = (): number => {
+  // We take the minimum day in a month, to be sure the date exist.
+  return randomNumber(1, 28);
 };
 
 export const randomNumber = (min: number, max?: number): number => {
@@ -100,7 +109,7 @@ export const randomPastDate = (): Temporal.PlainDate => {
   const date = new Date();
   const max = date.getFullYear() - 1;
   const pastYear = randomNumber(1900, max);
-  return new Temporal.PlainDate(pastYear, randomMonth(), randomNumber(1, 28));
+  return new Temporal.PlainDate(pastYear, randomMonth(), randomDay());
 };
 
 export const randomString = (

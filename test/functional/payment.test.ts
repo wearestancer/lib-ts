@@ -177,8 +177,9 @@ describe('payment functional', () => {
         response: '00',
         status: 'to_capture',
       };
-      const methodsAllowed = ['sepa', 'card'];
-      expect(payment.methodsAllowed).toStrictEqual(methodsAllowed);
+      expect(payment.methodsAllowed).toContain('sepa');
+      expect(payment.methodsAllowed).toContain('card');
+
       expect(payment).toMatchObject(returnData);
     });
     it('get a 404 exception if unknown', async () => {

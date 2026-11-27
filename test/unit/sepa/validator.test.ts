@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { idCustomer } from '#customer/model.ts';
 import { SepaModel } from '#sepa/model.js';
 import { sepaValidator } from '#sepa/validator.js';
-import { checkType, goldilocks, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
+import { checkType, goldilocks, randomDay, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 
 import { ibanDataProvider } from './sepa-helper';
 
@@ -25,12 +25,12 @@ describe('Goldilocks', () => {
   });
 
   it('dateMandate', () => {
-    const falseDateMandate = new Temporal.PlainDate(9999, randomMonth(), randomNumber(1, 28));
-    const notInstantDateMandate = new Temporal.PlainDate(1969, randomMonth(), randomNumber(1, 28));
+    const falseDateMandate = new Temporal.PlainDate(9999, randomMonth(), randomDay());
+    const notInstantDateMandate = new Temporal.PlainDate(1969, randomMonth(), randomDay());
     const dateMandate = new Temporal.PlainDate(
       randomNumber(1971, Temporal.Now.plainDateISO().year),
       randomMonth(),
-      randomNumber(1, 28),
+      randomDay(),
     );
     expect(() => sepa.setDateMandate(falseDateMandate)).toThrow();
     expect(() => sepa.setDateMandate(notInstantDateMandate)).toThrow();

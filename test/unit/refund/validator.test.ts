@@ -7,7 +7,15 @@ import { paymentValidator } from '#payment/validator.js';
 import { RefundStatus, RefundStatusEnum } from '#refund/enum/refund-status.js';
 import { RefundAmount, RefundModel, refundAmount } from '#refund/model.js';
 import { refundValidator } from '#refund/validator.js';
-import { checkType, goldilocks, goldilocksId, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
+import {
+  checkType,
+  goldilocks,
+  goldilocksId,
+  randomDay,
+  randomMonth,
+  randomNumber,
+  randomString,
+} from '#test/test-helper.js';
 
 import { IdPaymentIntent } from '../../../src/payment-intent/model';
 import { IdPayout } from '../../../src/payout/model';
@@ -45,11 +53,11 @@ describe('Goldilocks & type', () => {
   });
 
   it('DateRefund', () => {
-    const falseDateRefund = new Temporal.PlainDate(9999, randomMonth(), randomNumber(1, 28));
+    const falseDateRefund = new Temporal.PlainDate(9999, randomMonth(), randomDay());
     const DateRefund = new Temporal.PlainDate(
       randomNumber(1971, Temporal.PlainDate.from(Temporal.Now.plainDateISO()).year),
       randomMonth(),
-      randomNumber(1, 28),
+      randomDay(),
     );
     expect(() => (refund._data.dateRefund = falseDateRefund)).toThrow();
     refund._data.dateRefund = DateRefund;
@@ -57,11 +65,11 @@ describe('Goldilocks & type', () => {
   });
 
   it('DateBank', () => {
-    const falseDateBank = new Temporal.PlainDate(9999, randomMonth(), randomNumber(1, 28));
+    const falseDateBank = new Temporal.PlainDate(9999, randomMonth(), randomDay());
     const DateBank = new Temporal.PlainDate(
       randomNumber(1971, Temporal.PlainDate.from(Temporal.Now.plainDateISO()).year),
       randomMonth(),
-      randomNumber(1, 28),
+      randomDay(),
     );
     expect(() => (refund._data.dateBank = falseDateBank)).toThrow();
     refund._data.dateBank = DateBank;
