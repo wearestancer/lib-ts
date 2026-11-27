@@ -1,18 +1,18 @@
 {
   "name": "@stancer/stancer",
   "description": "Stancer node TypeScript SDK",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "pnpm@11.15.1",
   "type": "module",
   "scripts": {
     "build": "tsc",
     "clean": "rm -rf dist/ node_modules/",
     "format": "prettier --write ./src ./test",
     "fresh": "pnpm run clean && pnpm install && pnpm run build",
+    "prepublishOnly": "pnpm run build",
     "test": " DEBUG=true vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
