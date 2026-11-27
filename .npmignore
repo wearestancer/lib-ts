@@ -2,8 +2,9 @@
 .gitignore
 .gitlab-ci.yml
 .prettierignore
+*.config.{js,ts}
 pnpm-*.yaml
 tsconfig.json
-*.config.{js,ts}
-./test/*
-.opencodereview/*
+.opencodereview/
+test/
+reports/
