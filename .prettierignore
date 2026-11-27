@@ -1,3 +1,4 @@
 .gitlab-ci.yml
 pnpm-lock.yaml
 pnpm-workspace.yaml
+CHANGELOG.md
