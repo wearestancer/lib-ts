@@ -7,10 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+## [1.0.2] 2026-11-27
+
 ### Added
 
 - Add typescript SDK metadata (CMS-548)
 - Add webhook and events to TS SDK (CMS-545)
+
+### Fix
+
+- Fix issue with install from npm (CMS-559)
 
 
 ## [1.0.1] 2026-10-13

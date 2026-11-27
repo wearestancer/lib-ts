@@ -1,0 +1,9 @@
+.editorconfig
+.gitignore
+.gitlab-ci.yml
+.prettierignore
+pnpm-*.yaml
+tsconfig.json
+*.config.{js,ts}
+./test/*
+.opencodereview/*
