@@ -1,4 +1,4 @@
-import { randomNumber, randomString } from '#test/test-helper.ts';
+import { randomNumber, randomString } from '#test/test-helper.js';
 import { IdWebhook } from '#webhook/model.js';
 
 const id = 'we_' + randomString(24);

@@ -7,7 +7,7 @@ import { PaymentApiEndpoint } from '#payment/api-endpoint.js';
 import { CurrencyEnum } from '#payment/enum/currency.js';
 import { IdPayment, PaymentAmount, PaymentModel, idPayment, paymentAmount } from '#payment/model.js';
 import { PaymentRepository } from '#payment/repository.js';
-import { RefundRepository } from '#refund/repository.ts';
+import { RefundRepository } from '#refund/repository.js';
 import { randomNumber, randomString } from '#test/test-helper.js';
 
 describe('payment functional', () => {

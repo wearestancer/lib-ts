@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { EventData, EventModel, idEvent } from '#event/model.ts';
+import { EventData, EventModel, idEvent } from '#event/model.js';
 
 const eventData: EventData = {
   id: idEvent('evt_9Om8qngWyslwRJizGObuXH5y'),

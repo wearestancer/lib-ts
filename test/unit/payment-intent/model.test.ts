@@ -3,8 +3,8 @@ import { describe, it } from 'vitest';
 
 import { type PaymentIntentStatus, PaymentIntentStatusEnum } from '#payment-intent/enum/status.js';
 import { IdPaymentIntent, PaymentIntentModel } from '#payment-intent/model.js';
-import { Currency, CurrencyEnum } from '#payment/enum/currency.ts';
-import { Method, MethodEnum } from '#payment/enum/method.ts';
+import { Currency, CurrencyEnum } from '#payment/enum/currency.js';
+import { Method, MethodEnum } from '#payment/enum/method.js';
 import { PaymentAmount, paymentAmount } from '#payment/model.js';
 import { SetterGetter, SetterGetterId, randomNumber, randomPastDate, randomString } from '#test/test-helper.js';
 
