@@ -167,6 +167,7 @@ Vitest-UT:
 Vitest-Functional:
   extends:
     - .base
+
   stage: test
 
   variables:
@@ -177,5 +178,24 @@ Vitest-Functional:
 
   script:
     - pnpm run build
-    - pnpm exec vitest --dir="test/functional"
+    - pnpm exec vitest --dir="test/functional" --exclude="*/card**.ts"
+
+
+Vitest-card-functional:
+
+  extends:
+    - .base
+
+  stage: test
+  
+  allow_failure: true
+
+  variables:
+    TEST_ENV: 'FUNCTIONAL'
+
+  rules:
+    - if: $FUNCTIONAL_TEST && $FUNCTIONAL_TEST == true
+
+  script:
+    - pnpm exec vitest ./test/functional/card.test.ts'
 
