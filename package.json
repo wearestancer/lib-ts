@@ -24,6 +24,7 @@
     "#event/*": "./dist/event/*",
     "#payment-intent/*": "./dist/payment-intent/*",
     "#payment/*": "./dist/payment/*",
+    "#payout/*": "./dist/payout/*",
     "#refund/*": "./dist/refund/*",
     "#sepa/*": "./dist/sepa/*",
     "#test/*": "./test/*",
