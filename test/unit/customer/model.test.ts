@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
 
-import { IdAddress, idAddress } from '#address/model.ts';
+import { IdAddress, idAddress } from '#address/model.js';
 import { Validator } from '#core/validator.js';
 import { CustomerData, CustomerModel } from '#customer/model.js';
 import { SetterGetter, randomString } from '#test/test-helper.js';

@@ -1,8 +1,8 @@
 import { Temporal } from 'temporal-polyfill';
 import { describe, expect, it } from 'vitest';
 
-import { SetterGetter, SetterGetterId, randomNumber, randomString } from '#test/test-helper.ts';
-import { IdWebhook, WebhookModel } from '#webhook/model.ts';
+import { SetterGetter, SetterGetterId, randomNumber, randomString } from '#test/test-helper.js';
+import { IdWebhook, WebhookModel } from '#webhook/model.js';
 
 describe('webhook Class', () => {
   describe('Validate event', () => {

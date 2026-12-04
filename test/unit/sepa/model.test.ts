@@ -1,7 +1,7 @@
 import { describe, it } from 'vitest';
 
 import { Validator } from '#core/validator.js';
-import { IdCustomer } from '#customer/model.ts';
+import { IdCustomer } from '#customer/model.js';
 import { SepaData, SepaModel } from '#sepa/model.js';
 import { SetterGetter, randomPastDate, randomString } from '#test/test-helper.js';
 

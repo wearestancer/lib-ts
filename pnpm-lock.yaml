@@ -223,10 +223,10 @@ catalogs:
   prettier:
     '@stancer/prettier':
       specifier: ^3.0.0
-      version: 3.0.5
+      version: 3.0.7
     prettier:
       specifier: ^3.0.0
-      version: 3.9.5
+      version: 3.10.1
   vitest:
     '@vitest/coverage-v8':
       specifier: ^4.0.0
@@ -248,7 +248,7 @@ importers:
         version: 10.0.1(eslint@10.7.0(supports-color@7.2.0))
       '@stancer/prettier':
         specifier: catalog:prettier
-        version: 3.0.5(postcss@8.5.19)(prettier@3.9.5)(supports-color@7.2.0)
+        version: 3.0.7(postcss@8.5.19)(prettier@3.10.1)(supports-color@7.2.0)
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.1
@@ -268,11 +268,11 @@ importers:
         specifier: catalog:eslint
         version: 17.7.0
       libphonenumber-js:
-        specifier: ^1.13.10
+        specifier: ^1.0.0
         version: 1.13.10
       prettier:
         specifier: catalog:prettier
-        version: 3.9.5
+        version: 3.10.1
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.0
         version: '@typescript/typescript6@6.0.2'
@@ -560,14 +560,14 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==, tarball: https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz}
 
-  '@stancer/prettier-plugin-format-json@3.0.5':
-    resolution: {integrity: sha512-DIY72Pyi3yKVN0w5frLLCl0t8zKZ15UWJSw64Wqo8pdU7yVUz7w8KyDq78hAoCNKnUPIo9UhR+arN7vmN7OO4g==, tarball: https://registry.npmjs.org/@stancer/prettier-plugin-format-json/-/prettier-plugin-format-json-3.0.5.tgz}
+  '@stancer/prettier-plugin-format-json@3.0.7':
+    resolution: {integrity: sha512-W+UEi7VwX4FHMDO5FgAXxLBN+gmMiyY0Gkya5C7F9ekr8bO1U04DV7CLYaAq320oDUlYxVlUz104vGHZUXWFnA==, tarball: https://registry.npmjs.org/@stancer/prettier-plugin-format-json/-/prettier-plugin-format-json-3.0.7.tgz}
 
-  '@stancer/prettier-plugin-format-xml@3.0.5':
-    resolution: {integrity: sha512-QrYqQmJrfu0QzP/Bdbdjxz39eZhgjVNVVviiOHOZXpzensLsyHkq8CgbwFVWsYbujMZccD/e2E8kzDp0/FHfzA==, tarball: https://registry.npmjs.org/@stancer/prettier-plugin-format-xml/-/prettier-plugin-format-xml-3.0.5.tgz}
+  '@stancer/prettier-plugin-format-xml@3.0.7':
+    resolution: {integrity: sha512-ISyXf3B1IxLItvdN9mMBLEVPvNkkjV4BKY+APOwdzUK8RKocMC0qlIynvXgpVpOiMoylvHKDRPX1xFDSTNfCiQ==, tarball: https://registry.npmjs.org/@stancer/prettier-plugin-format-xml/-/prettier-plugin-format-xml-3.0.7.tgz}
 
-  '@stancer/prettier@3.0.5':
-    resolution: {integrity: sha512-CcddCJHewJ5Z/ciuuBeUfnnuHvutpbDIcpT+hVvXaqGEDzGJaymKZURiDihtl4STppo0N4VU8AWnPOV9dQ1uGw==, tarball: https://registry.npmjs.org/@stancer/prettier/-/prettier-3.0.5.tgz}
+  '@stancer/prettier@3.0.7':
+    resolution: {integrity: sha512-Oh0HcBdw5H6GAy8b8G9mUz5iciY3OhwYRxOTPY8HlzKS0xtewo+8R5bfOlyolI3wOfqX7E6RPUbb/ygju1A58A==, tarball: https://registry.npmjs.org/@stancer/prettier/-/prettier-3.0.7.tgz}
     peerDependencies:
       prettier: ^3.0.0
 
@@ -584,16 +584,19 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@trivago/prettier-plugin-sort-imports@5.2.2':
-    resolution: {integrity: sha512-fYDQA9e6yTNmA13TLVSA+WMQRc5Bn/c0EUBditUHNfMMxN7M82c38b1kEggVE3pLpZ0FwkwJkUEKMiOi52JXFA==, tarball: https://registry.npmjs.org/@trivago/prettier-plugin-sort-imports/-/prettier-plugin-sort-imports-5.2.2.tgz}
-    engines: {node: '>18.12'}
+  '@trivago/prettier-plugin-sort-imports@6.0.2':
+    resolution: {integrity: sha512-3DgfkukFyC/sE/VuYjaUUWoFfuVjPK55vOFDsxD56XXynFMCZDYFogH2l/hDfOsQAm1myoU/1xByJ3tWqtulXA==, tarball: https://registry.npmjs.org/@trivago/prettier-plugin-sort-imports/-/prettier-plugin-sort-imports-6.0.2.tgz}
+    engines: {node: '>= 20'}
     peerDependencies:
       '@vue/compiler-sfc': 3.x
       prettier: 2.x - 3.x
+      prettier-plugin-ember-template-tag: '>= 2.0.0'
       prettier-plugin-svelte: 3.x
       svelte: 4.x || 5.x
     peerDependenciesMeta:
       '@vue/compiler-sfc':
+        optional: true
+      prettier-plugin-ember-template-tag:
         optional: true
       prettier-plugin-svelte:
         optional: true
@@ -896,12 +899,18 @@ packages:
   ast-v8-to-istanbul@1.0.5:
     resolution: {integrity: sha512-UPAgKJFSEGMWSDr3LX4tqnAb4f7KGT8O40Tyx8wbYmmZ/yn58lNCm8h3svs3eXgiGd5AXxz8NDOvXWvicq+rJA==, tarball: https://registry.npmjs.org/ast-v8-to-istanbul/-/ast-v8-to-istanbul-1.0.5.tgz}
 
+  balanced-match@1.0.2:
+    resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==, tarball: https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz}
+
   balanced-match@4.0.4:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==, tarball: https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz}
     engines: {node: 18 || 20 || >=22}
 
   bignumber.js@9.3.1:
     resolution: {integrity: sha512-Ko0uX15oIUS7wJ3Rb30Fs6SkVbLmPBAKdlm7q9+ak9bbIeFf0MwuBsQV6z7+X768/cHsfg+WlysDWJcmthjsjQ==, tarball: https://registry.npmjs.org/bignumber.js/-/bignumber.js-9.3.1.tgz}
+
+  brace-expansion@2.1.8:
+    resolution: {integrity: sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==, tarball: https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz}
 
   brace-expansion@5.0.7:
     resolution: {integrity: sha512-7oFy703dxfY3/NLxC1fh2SUCQ0H9rmAY+5EpDVfXjUTTs+HEwR2nYaqLv+GWcTsumwxPfiz6CzCNkwXwBUwqCA==, tarball: https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.7.tgz}
@@ -1228,15 +1237,15 @@ packages:
     resolution: {integrity: sha512-NXYBzinNrblfraPGyrbPoD19C1h9lfI/1mzgWYvXUTe414Gz/X1FD2XBZSZM7rRTrMA8JL3OtAaGifrIKhQ5yQ==, tarball: https://registry.npmjs.org/lightningcss/-/lightningcss-1.32.0.tgz}
     engines: {node: '>= 12.0.0'}
 
-  linguist-languages@8.2.0:
-    resolution: {integrity: sha512-KCUUH9x97QWYU0SXOCGxUrZR6cSfuQrMhABB7L/0I8N0LXOeaKe7+RZs7FAwvWCV2qKfZ4Wv1luLq4OfMezSJg==, tarball: https://registry.npmjs.org/linguist-languages/-/linguist-languages-8.2.0.tgz}
+  linguist-languages@9.5.0:
+    resolution: {integrity: sha512-Wtg9O6iHNBYFJQVtPNwWCaWkNEqZqiCGI4gSkeH8TqvgZUyb1IUWmFSa9Z9UhT392/aX6Peoa91bH9sDah1ZVw==, tarball: https://registry.npmjs.org/linguist-languages/-/linguist-languages-9.5.0.tgz}
 
   locate-path@6.0.0:
     resolution: {integrity: sha512-iPZK6eYjbxRu3uB4/WZ3EsEIMJFMqAoopl3R+zuq0UjcAm/MO6KCweDgPfP3elTztoKP3KtnVHxTn2NHBSDVUw==, tarball: https://registry.npmjs.org/locate-path/-/locate-path-6.0.0.tgz}
     engines: {node: '>=10'}
 
-  lodash@4.18.1:
-    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==, tarball: https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz}
+  lodash-es@4.18.1:
+    resolution: {integrity: sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A==, tarball: https://registry.npmjs.org/lodash-es/-/lodash-es-4.18.1.tgz}
 
   luxon@3.7.2:
     resolution: {integrity: sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==, tarball: https://registry.npmjs.org/luxon/-/luxon-3.7.2.tgz}
@@ -1259,6 +1268,10 @@ packages:
   minimatch@10.2.5:
     resolution: {integrity: sha512-MULkVLfKGYDFYejP07QOurDLLQpcjk7Fw+7jXS2R2czRQzR56yHRveU5NDJEOviH+hETZKSkIk5c+T23GjFUMg==, tarball: https://registry.npmjs.org/minimatch/-/minimatch-10.2.5.tgz}
     engines: {node: 18 || 20 || >=22}
+
+  minimatch@9.0.9:
+    resolution: {integrity: sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==, tarball: https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz}
+    engines: {node: '>=16 || 14 >=14.17'}
 
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==, tarball: https://registry.npmjs.org/mrmime/-/mrmime-2.0.1.tgz}
@@ -1290,6 +1303,12 @@ packages:
   p-locate@5.0.0:
     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==, tarball: https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz}
     engines: {node: '>=10'}
+
+  parse-imports-exports@0.2.4:
+    resolution: {integrity: sha512-4s6vd6dx1AotCx/RCI2m7t7GCh5bDRUtGNvRfHSP2wbBQdMi67pPe7mtzmgwcaQ8VKK/6IB7Glfyu3qdZJPybQ==, tarball: https://registry.npmjs.org/parse-imports-exports/-/parse-imports-exports-0.2.4.tgz}
+
+  parse-statements@1.0.11:
+    resolution: {integrity: sha512-HlsyYdMBnbPQ9Jr/VgJ1YF4scnldvJpJxCVx6KgqPL4dxppsWrJHCIIxQXMJrqGnsRkNPATbeMJ8Yxu7JMsYcA==, tarball: https://registry.npmjs.org/parse-statements/-/parse-statements-1.0.11.tgz}
 
   path-exists@4.0.0:
     resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==, tarball: https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz}
@@ -1351,8 +1370,8 @@ packages:
     peerDependencies:
       prettier: ^3.0.0
 
-  prettier@3.9.5:
-    resolution: {integrity: sha512-/FVl766LpUfB5vXgCYOYa0MeV/441Ia99AeICQIQFTY/Nw0roZwULcXpku5i1/m5kt/baz+s4Zogspd839HSMg==, tarball: https://registry.npmjs.org/prettier/-/prettier-3.9.5.tgz}
+  prettier@3.10.1:
+    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==, tarball: https://registry.npmjs.org/prettier/-/prettier-3.10.1.tgz}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -1874,27 +1893,28 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  '@stancer/prettier-plugin-format-json@3.0.5':
+  '@stancer/prettier-plugin-format-json@3.0.7':
     dependencies:
-      linguist-languages: 8.2.0
+      linguist-languages: 9.5.0
 
-  '@stancer/prettier-plugin-format-xml@3.0.5':
+  '@stancer/prettier-plugin-format-xml@3.0.7':
     dependencies:
       '@xml-tools/parser': 1.0.11
-      linguist-languages: 8.2.0
+      linguist-languages: 9.5.0
 
-  '@stancer/prettier@3.0.5(postcss@8.5.19)(prettier@3.9.5)(supports-color@7.2.0)':
+  '@stancer/prettier@3.0.7(postcss@8.5.19)(prettier@3.10.1)(supports-color@7.2.0)':
     dependencies:
-      '@stancer/prettier-plugin-format-json': 3.0.5
-      '@stancer/prettier-plugin-format-xml': 3.0.5
-      '@trivago/prettier-plugin-sort-imports': 5.2.2(prettier@3.9.5)(supports-color@7.2.0)
-      prettier: 3.9.5
-      prettier-plugin-css-order: 2.2.0(postcss@8.5.19)(prettier@3.9.5)
-      prettier-plugin-multiline-arrays: 4.1.10(prettier@3.9.5)
-      prettier-plugin-organize-attributes: 1.0.0(prettier@3.9.5)
+      '@stancer/prettier-plugin-format-json': 3.0.7
+      '@stancer/prettier-plugin-format-xml': 3.0.7
+      '@trivago/prettier-plugin-sort-imports': 6.0.2(prettier@3.10.1)(supports-color@7.2.0)
+      prettier: 3.10.1
+      prettier-plugin-css-order: 2.2.0(postcss@8.5.19)(prettier@3.10.1)
+      prettier-plugin-multiline-arrays: 4.1.10(prettier@3.10.1)
+      prettier-plugin-organize-attributes: 1.0.0(prettier@3.10.1)
     transitivePeerDependencies:
       - '@vue/compiler-sfc'
       - postcss
+      - prettier-plugin-ember-template-tag
       - prettier-plugin-svelte
       - supports-color
       - svelte
@@ -1918,15 +1938,17 @@ snapshots:
       '@testing-library/dom': 10.4.1
     optional: true
 
-  '@trivago/prettier-plugin-sort-imports@5.2.2(prettier@3.9.5)(supports-color@7.2.0)':
+  '@trivago/prettier-plugin-sort-imports@6.0.2(prettier@3.10.1)(supports-color@7.2.0)':
     dependencies:
       '@babel/generator': 7.29.7
       '@babel/parser': 7.29.7
       '@babel/traverse': 7.29.7(supports-color@7.2.0)
       '@babel/types': 7.29.7
       javascript-natural-sort: 0.7.1
-      lodash: 4.18.1
-      prettier: 3.9.5
+      lodash-es: 4.18.1
+      minimatch: 9.0.9
+      parse-imports-exports: 0.2.4
+      prettier: 3.10.1
     transitivePeerDependencies:
       - supports-color
 
@@ -2238,9 +2260,15 @@ snapshots:
       estree-walker: 3.0.3
       js-tokens: 10.0.0
 
+  balanced-match@1.0.2: {}
+
   balanced-match@4.0.4: {}
 
   bignumber.js@9.3.1: {}
+
+  brace-expansion@2.1.8:
+    dependencies:
+      balanced-match: 1.0.2
 
   brace-expansion@5.0.7:
     dependencies:
@@ -2508,13 +2536,13 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.32.0
       lightningcss-win32-x64-msvc: 1.32.0
 
-  linguist-languages@8.2.0: {}
+  linguist-languages@9.5.0: {}
 
   locate-path@6.0.0:
     dependencies:
       p-locate: 5.0.0
 
-  lodash@4.18.1: {}
+  lodash-es@4.18.1: {}
 
   luxon@3.7.2: {}
 
@@ -2538,6 +2566,10 @@ snapshots:
   minimatch@10.2.5:
     dependencies:
       brace-expansion: 5.0.7
+
+  minimatch@9.0.9:
+    dependencies:
+      brace-expansion: 2.1.8
 
   mrmime@2.0.1:
     optional: true
@@ -2566,6 +2598,12 @@ snapshots:
   p-locate@5.0.0:
     dependencies:
       p-limit: 3.1.0
+
+  parse-imports-exports@0.2.4:
+    dependencies:
+      parse-statements: 1.0.11
+
+  parse-statements@1.0.11: {}
 
   path-exists@4.0.0: {}
 
@@ -2596,27 +2634,27 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-css-order@2.2.0(postcss@8.5.19)(prettier@3.9.5):
+  prettier-plugin-css-order@2.2.0(postcss@8.5.19)(prettier@3.10.1):
     dependencies:
       css-declaration-sorter: 7.4.0(postcss@8.5.19)
       postcss-less: 6.0.0(postcss@8.5.19)
       postcss-scss: 4.0.9(postcss@8.5.19)
-      prettier: 3.9.5
+      prettier: 3.10.1
     transitivePeerDependencies:
       - postcss
 
-  prettier-plugin-multiline-arrays@4.1.10(prettier@3.9.5):
+  prettier-plugin-multiline-arrays@4.1.10(prettier@3.10.1):
     dependencies:
       '@augment-vir/assert': 31.73.5
       '@augment-vir/common': 31.73.5
-      prettier: 3.9.5
+      prettier: 3.10.1
       proxy-vir: 2.0.3
 
-  prettier-plugin-organize-attributes@1.0.0(prettier@3.9.5):
+  prettier-plugin-organize-attributes@1.0.0(prettier@3.10.1):
     dependencies:
-      prettier: 3.9.5
+      prettier: 3.10.1
 
-  prettier@3.9.5: {}
+  prettier@3.10.1: {}
 
   pretty-format@27.5.1:
     dependencies:

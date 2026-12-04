@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest';
 
-import { checkType, goldilocks, goldilocksId, randomNumber, randomString } from '#test/test-helper.ts';
+import { checkType, goldilocks, goldilocksId, randomNumber, randomString } from '#test/test-helper.js';
 import { WebhookModel } from '#webhook/model.js';
 import { webhookValidator } from '#webhook/validator.js';
 
