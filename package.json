@@ -6,7 +6,37 @@
   "engines": {
     "node": ">=22"
   },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.0.0",
+      "onFail": "download"
+    }
+  },
   "type": "module",
+  "imports": {
+    "#address/*": "./dist/address/*",
+    "#api/*": "./dist/api-endpoint/*",
+    "#card/*": "./dist/card/*",
+    "#core/*": "./dist/core/*",
+    "#customer/*": "./dist/customer/*",
+    "#error/*": "./dist/core/error/*",
+    "#event/*": "./dist/event/*",
+    "#payment-intent/*": "./dist/payment-intent/*",
+    "#payment/*": "./dist/payment/*",
+    "#refund/*": "./dist/refund/*",
+    "#sepa/*": "./dist/sepa/*",
+    "#test/*": "./test/*",
+    "#webhook/*": "./dist/webhook/*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build": "tsc",
     "clean": "rm -rf dist/ node_modules/",
@@ -28,7 +58,7 @@
     "eslint": "catalog:eslint",
     "eslint-formatter-junit": "catalog:eslint",
     "globals": "catalog:eslint",
-    "libphonenumber-js": "^1.13.10",
+    "libphonenumber-js": "^1.0.0",
     "prettier": "catalog:prettier",
     "typescript": "npm:@typescript/typescript6@^6.0.0",
     "typescript-eslint": "catalog:eslint",
@@ -38,27 +68,5 @@
     "node",
     "TypeScript",
     "Stancer"
-  ],
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "^11.0.0",
-      "onFail": "download"
-    }
-  },
-  "imports": {
-    "#api/*": "./src/api-endpoint/*",
-    "#address/*": "./src/address/*",
-    "#core/*": "./src/core/*",
-    "#event/*": "./src/event/*",
-    "#error/*": "./src/core/error/*",
-    "#test/*": "./test/*",
-    "#card/*": "./src/card/*",
-    "#sepa/*": "./src/sepa/*",
-    "#customer/*": "./src/customer/*",
-    "#payment/*": "./src/payment/*",
-    "#refund/*": "./src/refund/*",
-    "#payment-intent/*": "./src/payment-intent/*",
-    "#webhook/*": "./src/webhook/*"
-  }
+  ]
 }

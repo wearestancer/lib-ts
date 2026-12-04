@@ -1,7 +1,7 @@
 import { Temporal } from 'temporal-polyfill';
 import { describe, expect, it } from 'vitest';
 
-import { idCustomer } from '#customer/model.ts';
+import { idCustomer } from '#customer/model.js';
 import { SepaModel } from '#sepa/model.js';
 import { sepaValidator } from '#sepa/validator.js';
 import { checkType, goldilocks, randomDay, randomMonth, randomNumber, randomString } from '#test/test-helper.js';

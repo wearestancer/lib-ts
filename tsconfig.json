@@ -20,17 +20,47 @@
     "noUnusedParameters": true,
     "outDir": "./dist",
     "paths": {
+      "#address/*": [
+        "./src/address/*"
+      ],
       "#api/*": [
         "./src/api-endpoint/*"
       ],
-      "#error/*": [
-        "./src/core/error/*"
+      "#card/*": [
+        "./src/card/*"
       ],
       "#core/*": [
         "./src/core/*"
       ],
+      "#customer/*": [
+        "./src/customer/*"
+      ],
+      "#error/*": [
+        "./src/core/error/*"
+      ],
+      "#event/*": [
+        "./src/event/*"
+      ],
+      "#payment/*": [
+        "./src/payment/*"
+      ],
+      "#payment-intent/*": [
+        "./src/payment-intent/*"
+      ],
+      "#payout/*": [
+        "./src/payout/*"
+      ],
+      "#refund/*": [
+        "./src/refund/*"
+      ],
+      "#sepa/*": [
+        "./src/sepa/*"
+      ],
       "#test/*": [
         "./test/*"
+      ],
+      "#webhook/*": [
+        "./src/webhook/*"
       ]
     },
     "resolveJsonModule": true,

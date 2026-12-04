@@ -1,9 +1,9 @@
 import { Temporal } from 'temporal-polyfill';
 import { describe, expect, it } from 'vitest';
 
-import { Currency, CurrencyEnum } from '#payment/enum/currency.ts';
-import { Method, MethodEnum } from '#payment/enum/method.ts';
-import { PaymentStatus, StatusEnum } from '#payment/enum/status.ts';
+import { Currency, CurrencyEnum } from '#payment/enum/currency.js';
+import { Method, MethodEnum } from '#payment/enum/method.js';
+import { PaymentStatus, StatusEnum } from '#payment/enum/status.js';
 import { Device, IdPayment, PaymentModel } from '#payment/model.js';
 import { SetterGetter, SetterGetterId, randomNumber, randomPastDate, randomString } from '#test/test-helper.js';
 

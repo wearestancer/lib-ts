@@ -147,6 +147,7 @@ Vitest TU:
   stage: test
 
   script:
+    - pnpm run build
     - pnpm exec vitest --reporter=verbose --reporter=junit --outputFile.junit=reports/junit.xml --dir="test/unit"
 
   coverage: "/All\\sfiles.*?\\s+(\\d+.\\d+)/"
@@ -168,6 +169,7 @@ Vitest Functional:
     - if: $FUNCTIONAL_TEST && $FUNCTIONAL_TEST == true
 
   script:
+    - pnpm run build
     - pnpm exec vitest --reporter=verbose --reporter=junit --outputFile.junit=reports/junit.xml --dir="test/functional"
 
   coverage: "/All\\sfiles.*?\\s+(\\d+.\\d+)/"

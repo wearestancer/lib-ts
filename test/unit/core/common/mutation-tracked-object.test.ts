@@ -1,7 +1,7 @@
 import { describe, it } from 'vitest';
 import { expect } from 'vitest';
 
-import { trackObjectMutations } from '#core/common/mutation-tracked-object.ts';
+import { trackObjectMutations } from '#core/common/mutation-tracked-object.js';
 
 describe('mutation tracked object', () => {
   it('set new data in mutation', () => {

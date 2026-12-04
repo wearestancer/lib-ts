@@ -5,7 +5,7 @@ import { NatureCardEnum } from '#card/enum/nature.js';
 import { NetworkCardEnum, PreferredNetworkCardEnum } from '#card/enum/network.js';
 import { CardData, CardModel } from '#card/model.js';
 import { Validator } from '#core/validator.js';
-import { IdCustomer } from '#customer/model.ts';
+import { IdCustomer } from '#customer/model.js';
 import { SetterGetter, randomExpYear, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 
 import { randomCardNumbers } from './card-helper';

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { Configuration } from '#api/configuration.ts';
-import { randomString } from '#test/test-helper.ts';
-import { WebhookModel, idWebhook } from '#webhook/model.ts';
-import { WebhookRepository } from '#webhook/repository.ts';
+import { Configuration } from '#api/configuration.js';
+import { randomString } from '#test/test-helper.js';
+import { WebhookModel, idWebhook } from '#webhook/model.js';
+import { WebhookRepository } from '#webhook/repository.js';
 
 const config = Configuration;
 const url = 'https://example.com/stancer_webhook' + randomString(24);

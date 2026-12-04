@@ -6,7 +6,7 @@ import { Configuration } from '#api/configuration.js';
 import { PreferredNetworkCardEnum } from '#card/enum/network.js';
 import { IdCard } from '#card/model.js';
 import { CardRepository } from '#card/repository.js';
-import { idCustomer } from '#customer/model.ts';
+import { idCustomer } from '#customer/model.js';
 import { randomCVC, randomExpYear, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 import { getValidCardNumber } from '#test/unit/card/card-helper.js';
 

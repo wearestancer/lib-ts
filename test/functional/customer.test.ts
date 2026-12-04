@@ -4,7 +4,7 @@ import { Temporal } from 'temporal-polyfill';
 import 'temporal-polyfill/global';
 import { describe, expect, it } from 'vitest';
 
-import { idAddress } from '#address/model.ts';
+import { idAddress } from '#address/model.js';
 import { Configuration } from '#api/configuration.js';
 import { IdCustomer } from '#customer/model.js';
 import { CustomerRepository } from '#customer/repository.js';

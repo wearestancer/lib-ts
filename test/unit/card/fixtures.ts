@@ -4,7 +4,7 @@ import { FundingCardEnum } from '#card/enum/funding.js';
 import { NatureCardEnum } from '#card/enum/nature.js';
 import { NetworkCardEnum, PreferredNetworkCardEnum } from '#card/enum/network.js';
 import { idCard } from '#card/model.js';
-import { idCustomer } from '#customer/model.ts';
+import { idCustomer } from '#customer/model.js';
 import { randomCVC, randomExpYear, randomMonth, randomNumber, randomString } from '#test/test-helper.js';
 
 import { randomCardNumber } from './card-helper';
