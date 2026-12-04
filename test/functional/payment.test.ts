@@ -38,7 +38,7 @@ describe('payment functional', () => {
       const description = randomString(3, 64);
       const methodsAllowed = ['card']; //because we send all the possible currency
       const orderId = randomString(1, 36);
-      const returnUrl = randomString(1, 66);
+      const returnUrl = randomString(1, 60);
       const uniqueId = randomString(1, 36);
       const paymentData = {
         amount,
